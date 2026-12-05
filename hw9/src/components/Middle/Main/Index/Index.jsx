@@ -1,16 +1,23 @@
-import React from 'react';
+import React, {useMemo} from 'react';
+import Article from "../Article/Article";
 
-const Index = () => {
+const Index = ({posts, comments, viewPost}) => {
+
+    const sortedPosts = useMemo(() => {
+        return [...posts].sort((a, b) => b.id - a.id)
+    }, [posts])
+
     return (
-        <div>
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ad eos maxime minima odit ratione tenetur veniam!
-            Animi autem deleniti dicta dolore et excepturi impedit inventore, ipsa iste iure laborum magni minus, modi
-            mollitia perferendis praesentium quae quos rem sequi sint sit temporibus vitae voluptatibus. Accusamus ad
-            adipisci alias aliquid aperiam, architecto consequatur culpa dicta et eveniet fuga fugit ipsa iure iusto
-            nobis numquam, omnis quam quasi qui quia reiciendis repudiandae sunt suscipit voluptate voluptatem. Ea,
-            eligendi enim, facilis ipsam molestias necessitatibus nesciunt nobis non perspiciatis provident quam, qui
-            quidem sit. A aspernatur commodi distinctio eum minima nam quia quo, voluptatibus.
-        </div>
+        <>
+            {sortedPosts.map((post) =>
+                <Article
+                    key={post.id}
+                    post={post}
+                    commentsCount={comments.filter((comment) => comment.postId === post.id).length}
+                    viewPost={viewPost}
+                />
+            )}
+        </>
     );
 };
 
